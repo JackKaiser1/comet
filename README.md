@@ -1,1 +1,1 @@
-# comet
+No Man's Sky esque space exploration project to practice file management and object oriented programming in Python
