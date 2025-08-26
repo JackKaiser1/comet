@@ -21,6 +21,7 @@ class Planet:
     
     def display_planet(self):
         opening, color, terrain, flora = self.generate_planet()
+        # run_once = False
 
         if terrain == "rocky" or terrain == "desert":       mineral = "salt"
         elif terrain == "swampy" or terrain == "lush":      mineral = "iron"
@@ -34,6 +35,7 @@ class Planet:
         if flora == "sparse" or flora == "enourmous":       plant = "vines"
         else:                                               plant = "resin"
 
+        # if run_once == False:
         print(f"""
         {opening} 
         {color} planet with a
@@ -45,6 +47,7 @@ class Planet:
         w to harvest {scrap}         
         e to harvest {plant}""")
 
+        # run_once = True
         return mineral, scrap, plant
 
     
@@ -54,6 +57,4 @@ class Planet:
 
 
 
-planetA = Planet()
-print(planetA.generate_planet())
 
