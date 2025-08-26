@@ -16,9 +16,10 @@ class Travel:
             print("would you like to land the ship?")
             new_choice = str(input())
             if new_choice == "y":
-                print(self.planet.generate_planet())
+                # self.planet.generate_planet()
+                self.planet.harvest(self.planet.generate_planet())
 
-        elif roll > 11 and roll < 20:
-            print("''   '      '       ,      .")
-        elif roll > 30 and roll < 45:
-            print("   .     '      -        '  ")
+        elif roll > 11 and roll < 20: print("''   '      '       ,      .")
+        elif roll > 30 and roll < 45: print("   .     '      -        '  ")
+        elif roll > 50 and roll < 65: print(" .    +      ,    '            '")
+

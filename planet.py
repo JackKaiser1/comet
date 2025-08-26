@@ -11,11 +11,54 @@ class Planet:
         self.roll = Roll()
     
     def generate_planet(self) -> str:
-        return (f"""
-        {self.opening_options[self.roll.generate_num(3)]} 
-        {self.color_options[self.roll.generate_num(4)]} planet with a
-        {self.terrain_options[self.roll.generate_num(4)]} terrain and 
-        {self.flora_options[self.roll.generate_num(4)]} flora.""")
+        opening = self.opening_options[self.roll.generate_num(3)]
+        color = self.color_options[self.roll.generate_num(4)]
+        terrain = self.terrain_options[self.roll.generate_num(4)]
+        flora = self.flora_options[self.roll.generate_num(4)]
+
+        return opening, color, terrain, flora
+    
+    def harvest(self, generate):
+        opening, color, terrain, flora = self.generate_planet()
+        if color == "rocky" or color == "desert":
+            mineral = "salt"
+        elif color == "swampy" or color == "lush":
+            mineral = "iron"
+        else:
+            mineral = "coal"
+
+        if terrain == "brown" or terrain == "red":
+            scrap = "metal fragment"
+        elif terrain == "green" or terrain == "purple":
+            scrap = "rusty cog"
+        else: 
+            scrap = "metal bar"
+
+        if flora == "overgrown" or flora == "poisonous":
+            plant = "plant fibre"
+        if flora == "sparse" or flora == "enourmous":
+            plant = "vines"
+        else: 
+            plant = "resin"
+
+        print(f"""
+        {opening} 
+        {color} planet with a
+        {terrain} terrain and 
+        {flora} flora.""")
+
+        print(f"""
+        q to harvest {mineral}
+        w to harvest {scrap}         
+        e to harvest {plant}""")
+
+        # print(color)
+        # print(terrain)
+        # print(flora)
+
+        # choice = str(input())
+        # if choice == "q":
+
 
 
 
