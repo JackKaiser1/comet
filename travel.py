@@ -25,6 +25,9 @@ class Travel:
             if choice == "i":
                 self.player.get_inventory()
                 self.ship.get_fuel()
+
+            # if choice == "c":
+            #     self.player.craft()
             
             if roll < 10:
                 print("""

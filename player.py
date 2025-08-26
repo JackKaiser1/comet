@@ -103,7 +103,18 @@ class Player:
                 break
             run_once = True
         
-
+    ## work on this
+    def craft(self):
+        fuel_recipe = ["resin", "coal"]
+        repair_recipe = ["metal fragments", "resin"]
+        for items in self.__inventory:
+            for keys in items.keys():
+                if fuel_recipe in items.keys():
+                    print("Would you like to craft fuel?")
+                if repair_recipe in items.keys():
+                    print("Would you like to craft a ship repair kit?") 
+                else:
+                    print("You cannot craft anthing at this time")
         
 
 
