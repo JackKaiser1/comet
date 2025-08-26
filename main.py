@@ -6,7 +6,6 @@ from player import Player
 
 def main():
     travel = Travel()
-    # while True:
     travel.explore()
 
 main()

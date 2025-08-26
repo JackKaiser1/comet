@@ -1,4 +1,5 @@
 from roll import Roll
+from fuel_station import FuelStation
 
 class Player:
     def __init__(self):
@@ -6,15 +7,14 @@ class Player:
         self.__inventory = []
         self.on_planet = False
         self.roll = Roll()
-        # self.travel = Travel()
+        self.money = 0
+        self.fuel_station = FuelStation()
 
-
-    # def get_stamina(self):
-    #     return self.stamina 
     
     def get_inventory(self):
         print("------Inventory------")
         print(f"Stamina: {self.stamina}")
+        print(f"Money: {self.money}")
         for dict in self.__inventory:
             for key, value in dict.items():
                 print(f"{key}: {value}")
@@ -79,6 +79,29 @@ class Player:
             else:
                 print("Unsucessfully gathered material")
 
+    def shop(self):
+        run_once = False
+        while True:
+            if run_once == False:
+                self.fuel_station.shop_message()
+                
+            choice = str(input())
+            money_gain = 0
+            if choice == "q":
+                for items in self.__inventory:
+                    for value in items.values():
+                        self.money += value
+                        money_gain += value
+                self.__inventory.clear()
+                # print(self.__inventory)
+                print()
+                print(f"You sold ${money_gain} worth of materials")
+                print(f"You now have ${self.money}")
+                print()
+            elif choice == "w":
+                print("Have a nice day!")
+                break
+            run_once = True
         
 
         
