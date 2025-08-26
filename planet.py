@@ -1,6 +1,7 @@
 import random
 from roll import Roll
 
+
 class Planet:
     def __init__(self):
         self.terrain_options = ["rocky", "swampy", "snowy", "desert", "lush"]
@@ -18,28 +19,20 @@ class Planet:
 
         return opening, color, terrain, flora
     
-    def harvest(self, generate):
+    def display_planet(self):
         opening, color, terrain, flora = self.generate_planet()
-        if color == "rocky" or color == "desert":
-            mineral = "salt"
-        elif color == "swampy" or color == "lush":
-            mineral = "iron"
-        else:
-            mineral = "coal"
 
-        if terrain == "brown" or terrain == "red":
-            scrap = "metal fragment"
-        elif terrain == "green" or terrain == "purple":
-            scrap = "rusty cog"
-        else: 
-            scrap = "metal bar"
+        if terrain == "rocky" or terrain == "desert":       mineral = "salt"
+        elif terrain == "swampy" or terrain == "lush":      mineral = "iron"
+        else:                                               mineral = "coal"
 
-        if flora == "overgrown" or flora == "poisonous":
-            plant = "plant fibre"
-        if flora == "sparse" or flora == "enourmous":
-            plant = "vines"
-        else: 
-            plant = "resin"
+        if color == "brown" or color == "red":              scrap = "metal fragment"
+        elif color == "green" or color == "purple":         scrap = "rusty cog"
+        else:                                               scrap = "metal bar"
+
+        if flora == "overgrown" or flora == "poisonous":    plant = "plant fibre"
+        if flora == "sparse" or flora == "enourmous":       plant = "vines"
+        else:                                               plant = "resin"
 
         print(f"""
         {opening} 
@@ -52,12 +45,10 @@ class Planet:
         w to harvest {scrap}         
         e to harvest {plant}""")
 
-        # print(color)
-        # print(terrain)
-        # print(flora)
+        return mineral, scrap, plant
 
-        # choice = str(input())
-        # if choice == "q":
+    
+
 
 
 
