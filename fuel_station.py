@@ -3,7 +3,9 @@ class FuelStation:
         pass
 
     def shop_message(self):
-        print("Welcome to the shop!")
-        print("q to sell goods")
+        print("""
+        Welcome to the shop!""")
+        print("""
+        q to sell goods""")
 
     

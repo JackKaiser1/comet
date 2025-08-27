@@ -24,7 +24,8 @@ class Player:
             if material in dict:
                 dict[material] += gather
                 print()
-                print(f"{gather} {material} added to inventory")
+                print(f"""
+    {gather} {material} added to inventory""")
                 return True
             # if material in dict == False:
             #     self.__inventory.append({material: gather})
@@ -36,7 +37,8 @@ class Player:
         self.stamina -= stamina_use
         if self.stamina < 0:
             self.stamina = 0
-        print(f"You now have {self.stamina} stamina")
+        print(f"""
+        You now have {self.stamina} stamina""")
         print()
             
 
@@ -44,7 +46,8 @@ class Player:
         while True:
             if self.stamina <= 0:
                 print()
-                print("You are out of stamina.  Returning to space")
+                print("""
+        You are out of stamina.  Returning to space""")
                 self.stamina = 30
                 break
 
@@ -58,7 +61,8 @@ class Player:
                         pass
                     else:
                         self.__inventory.append({mineral: gather_roll})
-                        print(f"{gather_roll} {mineral} added to inventory")
+                        print(f"""
+        {gather_roll} {mineral} added to inventory""")
                     self.use_stamina(gather_roll)
                     
                 elif choice == "w":
@@ -66,7 +70,8 @@ class Player:
                         pass
                     else:
                         self.__inventory.append({scrap: gather_roll})
-                        print(f"{gather_roll} {scrap} added to inventory")
+                        print(f"""
+        {gather_roll} {scrap} added to inventory""")
                     self.use_stamina(gather_roll)
 
                 elif choice == "e":
@@ -74,10 +79,12 @@ class Player:
                         pass
                     else:
                         self.__inventory.append({plant: gather_roll})
-                        print(f"{gather_roll} {plant} added to inventory")
+                        print(f"""
+        {gather_roll} {plant} added to inventory""")
                     self.use_stamina(gather_roll)
             else:
-                print("Unsucessfully gathered material")
+                print("""
+        Unsucessfully gathered material""")
 
     def shop(self):
         run_once = False
@@ -93,13 +100,17 @@ class Player:
                         self.money += value
                         money_gain += value
                 self.__inventory.clear()
-                # print(self.__inventory)
+
                 print()
-                print(f"You sold ${money_gain} worth of materials")
-                print(f"You now have ${self.money}")
+                print(f""""
+        You sold ${money_gain} worth of materials""")
+                print(f"""
+        You now have ${self.money}""")
                 print()
+
             elif choice == "w":
-                print("Have a nice day!")
+                print("""
+        Have a nice day!""")
                 break
             run_once = True
         
