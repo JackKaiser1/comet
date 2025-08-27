@@ -26,7 +26,7 @@ class Planet:
         elif terrain == "swampy" or terrain == "lush":      mineral = "iron"
         else:                                               mineral = "coal"
 
-        if color == "brown" or color == "red":              scrap = "metal fragment"
+        if color == "brown" or color == "red":              scrap = "metal fragments"
         elif color == "green" or color == "purple":         scrap = "rusty cog"
         else:                                               scrap = "metal bar"
 

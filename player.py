@@ -9,6 +9,8 @@ class Player:
         self.roll = Roll()
         self.money = 0
         self.fuel_station = FuelStation()
+        self.fuel_recipe = ["resin", "coal"]
+        self.repair_recipe = ["metal fragments", "resin"]
 
     
     def get_inventory(self):
@@ -18,6 +20,12 @@ class Player:
         for dict in self.__inventory:
             for key, value in dict.items():
                 print(f"{key}: {value}")
+
+    def remove_from_inventory(self):
+        for dict in self.__inventory:
+            for key, value in dict.items():
+                if dict[key] <= 0:
+                    self.__inventory.remove(dict)
 
     def check_inventory(self, material, gather):
         for dict in self.__inventory:
@@ -115,17 +123,28 @@ class Player:
             run_once = True
         
     ## work on this
-    def craft(self):
-        fuel_recipe = ["resin", "coal"]
-        repair_recipe = ["metal fragments", "resin"]
-        for items in self.__inventory:
-            for keys in items.keys():
-                if fuel_recipe in items.keys():
-                    print("Would you like to craft fuel?")
-                if repair_recipe in items.keys():
-                    print("Would you like to craft a ship repair kit?") 
+    def craft(self, recipe):
+        for i in range(0, len(self.__inventory)):
+            for item in recipe:
+                if item in self.__inventory[i] and self.__inventory[i][item] >= 10:
+                    self.__inventory[i][item] -= 10
+                    self.remove_from_inventory()
+                    if self.check_inventory("Ship Repair Kit", 1) == True:
+                        return
+                    self.__inventory.append({"Ship Repair Kit": 1})
                 else:
-                    print("You cannot craft anthing at this time")
+                    pass
+                    
+
+                
+
+
+
+# player = Player()
+# player.craft(player.fuel_recipe)
+# player.get_inventory()
+# player.craft(player.fuel_recipe)
+# player.get_inventory()              
         
 
 
