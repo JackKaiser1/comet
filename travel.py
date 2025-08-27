@@ -16,7 +16,8 @@ class Travel:
     def explore(self):
         while True:
             if self.ship.fuel <= 0:
-                print("Ship is out of fuel")
+                print("""
+        Ship is out of fuel""")
                 break
 
             choice = str(input())
@@ -29,7 +30,7 @@ class Travel:
             if choice == "c":
                 self.player.craft(self.player.repair_recipe)
             
-            if roll < 10:
+            if roll < 8:
                 print("""
                 #*##
                ###*##
@@ -46,7 +47,7 @@ class Travel:
             elif roll > 11 and roll < 20: print("''   '      '       ,      .")
             elif roll > 30 and roll < 45: print("   .     '      -        '  ")
             elif roll > 50 and roll < 65: print(" .    +      ,    '            '")
-            elif roll > 80:
+            elif roll > 80 and roll < 89:
                 print("""
                 _____
                |     |
@@ -60,6 +61,29 @@ class Travel:
                     self.player.shop()
                     self.player.on_planet = False
                     self.explore()
+
+            elif roll == 100:
+                self.ship.fuel_leaking = True
+                print("""
+                ^ - , > ' 
+            -   +  .   <  . 
+              -   +   ,   <  >
+                .  :    ,   . """)
+                print("""
+        Asteroid belt!
+                      
+        Ship is leaking fuel!""")
+                if self.player.check_for_item("Ship Repair Kit") == True:
+                    print("""
+        t to use ship repair kit""")
+                    new_choice = str(input())   
+                    if new_choice == "t":
+                        self.player.use_repair_kit()
+                        self.player.remove_from_inventory()
+                        self.ship.fuel_leaking = False
+                        print("""
+        repaired ship""")
+
 
             if self.player.on_planet == True:
                 break

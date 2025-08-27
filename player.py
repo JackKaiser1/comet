@@ -12,6 +12,16 @@ class Player:
         self.fuel_recipe = ["resin", "coal"]
         self.repair_recipe = ["metal fragments", "resin"]
 
+    def use_repair_kit(self):
+        for dict in self.__inventory:
+            for key in dict.keys():
+                if key == "Ship Repair Kit":
+                    dict[key] -= 1
+
+    def check_for_item(self, item):
+        for dict in self.__inventory:
+            if item in dict:
+                return True
     
     def get_inventory(self):
         print("------Inventory------")
@@ -117,9 +127,14 @@ class Player:
                 print()
 
             elif choice == "w":
+                self.fuel_station.shop_menu()
+
+            elif choice == "e":
                 print("""
         Have a nice day!""")
                 break
+
+
             run_once = True
         
     ## work on this
