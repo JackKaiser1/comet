@@ -2,9 +2,12 @@ class Ship:
     def __init__(self):
         self.fuel = 1000
         self.fuel_leaking = False
+        self.fuel_use_decrease = False
 
     def use_fuel(self): 
-        if self.fuel_leaking == True:
+        if self.fuel_use_decrease == True:
+            self.fuel -= 2
+        elif self.fuel_leaking == True:
             self.fuel -= 10
             return
         else:
@@ -15,4 +18,6 @@ class Ship:
         print(f"Fuel: {self.fuel}")
         print("-----------------------")
 
+    def re_fuel(self):
+        self.fuel = 1000
         

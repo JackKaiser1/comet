@@ -58,7 +58,12 @@ class Travel:
                 new_choice = str(input())
                 if new_choice == "q":
                     self.player.on_planet = True
-                    self.player.shop()
+                    self.player.sell()
+                    self.player.on_planet = False
+                    self.explore()
+                elif new_choice == "w":
+                    self.player.on_planet = True
+                    self.shop()
                     self.player.on_planet = False
                     self.explore()
 
@@ -90,4 +95,33 @@ class Travel:
 
             self.ship.use_fuel()
 
-
+    def shop(self):
+        self.fuel_station.shop_menu()
+        while True:
+            choice = str(input())
+            if choice == "q" and self.player.money >= 100:
+                self.player.money -= 100
+                self.ship.re_fuel()
+                print("re-fueled ship!")
+                break
+            elif choice == "w" and self.player.money >= 30:
+                self.player.money -= 30
+                self.player.gather_increase = True
+                self.player.gather_upgrade += 1
+                print("Increased gather rate!")
+                break
+            elif choice == "e" and self.player.money >= 50:
+                self.player.money -= 50
+                self.player.money_increase = True
+                self.player.money_upgrade += 1
+                print("Increased money gain")
+                break
+            elif choice == "r" and self.player.money >= 100:
+                self.player.money -= 100
+                self.ship.fuel_use_decrease = True
+                print("Fuel consumption decreased")
+                break
+            elif choice == "t":
+                break
+            else:
+                print("You dont have the money for that")

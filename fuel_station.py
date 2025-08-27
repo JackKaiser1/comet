@@ -6,15 +6,20 @@ class FuelStation:
         print("""
         Welcome to the shop!""")
         print("""
-        q to sell goods
-              
-        w to shop""")
+        q to sell goods""")
 
     def shop_menu(self):
         print("""
-        1: Re-fuel ship - $100 
-        2: Increase gather rate - $30
-        3. Increase money gain - $50 
-        4. Decrease Fuel consumption - $100""")
+        Welcome to the shop!
+
+        q: Re-fuel ship - $100 
+        w: Increase gather rate - $30
+        e. Increase money gain - $50 
+        r. Decrease Fuel consumption - $100
+              
+        t. Return to space - FREE""")
+
+
+        
 
     

@@ -11,6 +11,11 @@ class Player:
         self.fuel_station = FuelStation()
         self.fuel_recipe = ["resin", "coal"]
         self.repair_recipe = ["metal fragments", "resin"]
+        self.gather_increase = False
+        self.gather_upgrade = 0
+
+        self.money_increase = False
+        self.money_upgrade = 0
 
     def use_repair_kit(self):
         for dict in self.__inventory:
@@ -71,7 +76,11 @@ class Player:
 
             mineral, scrap, plant = planet
             choice = str(input())
-            gather_roll = self.roll.generate_num(10)
+
+            if self.gather_increase == True:
+                gather_roll = self.roll.generate_num(10) + self.gather_upgrade
+            else:
+                gather_roll = self.roll.generate_num(10)
 
             if gather_roll > 0:
                 if choice == "q":
@@ -104,7 +113,7 @@ class Player:
                 print("""
         Unsucessfully gathered material""")
 
-    def shop(self):
+    def sell(self):
         run_once = False
         while True:
             if run_once == False:
@@ -115,8 +124,12 @@ class Player:
             if choice == "q":
                 for items in self.__inventory:
                     for value in items.values():
-                        self.money += value
-                        money_gain += value
+                        if self.money_increase == True:
+                            self.money += value * self.money_upgrade
+                            money_gain += value * self.money_upgrade
+                        else:
+                            self.money += value
+                            money_gain += value
                 self.__inventory.clear()
 
                 print()
@@ -127,9 +140,6 @@ class Player:
                 print()
 
             elif choice == "w":
-                self.fuel_station.shop_menu()
-
-            elif choice == "e":
                 print("""
         Have a nice day!""")
                 break
