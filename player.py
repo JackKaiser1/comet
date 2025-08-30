@@ -83,6 +83,7 @@ class Player:
                 gather_roll = self.roll.generate_num(10)
 
             if gather_roll > 0:
+
                 if choice == "q":
                     if self.check_inventory(mineral, gather_roll) == True:
                         pass
@@ -144,10 +145,8 @@ class Player:
         Have a nice day!""")
                 break
 
-
             run_once = True
         
-    ## work on this
     def craft(self, recipe):
         for i in range(0, len(self.__inventory)):
             for item in recipe:
@@ -165,12 +164,7 @@ class Player:
 
 
 
-# player = Player()
-# player.craft(player.fuel_recipe)
-# player.get_inventory()
-# player.craft(player.fuel_recipe)
-# player.get_inventory()              
-        
+
 
 
 
