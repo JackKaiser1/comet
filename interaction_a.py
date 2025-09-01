@@ -17,26 +17,28 @@ class interaction_a(Character):
 
     def talk1(self):
         print()
-        print("Hello how are you?")
+        print("*An old man approaches nimbly with an off-kilter gait*")
+        print("Greetings traveller, how are you?")
         print()
-        print("q: I am good")
-        print("w: I am bad")
-        self.options(self.talk2, self.talk3)
+        print("q: Fine, thanks for asking")
+        print("w: I'm doing well")
+        self.options(self.talk2, self.talk2)
         self.talk2
 
     def talk2(self):
         print()
-        print("Thats good to hear. Where are you from?")
+        print("Oh that is so wonderful to hear! I have happened across so many unfortunate souls as of recent.  I am compelled to ask, what brings you joy?")
         print()
-        print("q: I am from the north")
-        print("w: I am from the south")
+        print("q: I’m not sure to be honest")
+        print("w: I don't know how to answer that")
+        self.options(self.talk3, self.talk3)
 
     def talk3(self):
         print()
-        print("That's unfortunate, why is that?")
+        print("Well joy must come from somewhere, you don’t dig it out of the ground like a root vegetable.  You experience it without even knowing what brings it about.")
         print()
-        print("q: I dont feel good")
-        print("w: I dont know")
+        print("q: That makes sense when you put it like that.  But it still doesn't give me an answer to your question. ")
+        print("w: I really don't have an answer")
 
     
 
