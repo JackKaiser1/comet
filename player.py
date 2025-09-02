@@ -139,11 +139,14 @@ class Player:
                 print(f"""
         You now have ${self.money}""")
                 print()
-
-            elif choice == "w":
                 print("""
         Have a nice day!""")
                 break
+
+        #     elif choice == "w":
+        #         print("""
+        # Have a nice day!""")
+        #         break
 
             run_once = True
         

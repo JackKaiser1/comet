@@ -4,6 +4,8 @@ from roll import Roll
 from player import Player
 from ship import Ship
 from fuel_station import FuelStation
+from character import Character
+from interaction_a import Interaction_a
 
 class Travel:
     def __init__(self):
@@ -12,22 +14,39 @@ class Travel:
         self.player = Player()
         self.ship = Ship()
         self.fuel_station = FuelStation()
+        self.interaction_a = Interaction_a()
+        self.talk = False
+        self.talked_once = False
     
     def explore(self):
         while True:
+            choice = str(input())
+            roll = self.roll.generate_num(100)
+
+            if self.ship.fuel <= 250:
+                if self.talked_once == False:
+                    self.talk = True
+                    self.talked_once = True
+                
+
             if self.ship.fuel <= 0:
                 print("""
         Ship is out of fuel""")
+                print()
                 break
 
-            choice = str(input())
-            roll = self.roll.generate_num(100)
-            
             if choice == "i":
                 self.player.get_inventory()
                 self.ship.get_fuel()
             if choice == "c":
                 self.player.craft(self.player.repair_recipe)
+            if choice == "t":
+                if self.player.check_for_item("Ship Repair Kit") == True and self.ship.fuel_leaking == True:
+                    print("""
+        Ship repaired!""")
+                    self.player.use_repair_kit()
+                    self.player.remove_from_inventory()
+                    self.ship.fuel_leaking = False
             
             if roll < 5:
                 self.planet_encounter()
@@ -88,10 +107,16 @@ class Travel:
 
         new_choice = str(input())
         if new_choice == "q":
-            self.player.on_planet = True
-            self.player.harvest(self.planet.display_planet())
-            self.player.on_planet = False
-            self.explore()
+            if self.talk == False:
+                self.player.on_planet = True
+                self.player.harvest(self.planet.display_planet())
+                self.player.on_planet = False
+                self.explore()
+            elif self.talk == True:
+                self.interaction_choice()
+                self.talk = False
+                self.explore()
+
 
     def station_encounter(self):
             print("""
@@ -134,3 +159,22 @@ class Travel:
                 self.ship.fuel_leaking = False
                 print("""
         repaired ship""")
+                
+    def interaction_choice(self):
+        print()
+        print("*You see an old man leaning on a rock, would you like to interact?*")
+        print()
+        print("q: Yes")
+        print("w: No")
+        while True:
+            choice = str(input())
+            if choice == "q":
+                self.interaction_a.talk1()
+                break
+            elif choice == "w":
+                self.talk = False
+                self.explore()
+                break
+            else:
+                print("enter either q or w")
+
