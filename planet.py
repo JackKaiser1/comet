@@ -26,12 +26,12 @@ class Planet:
         elif terrain == "swampy" or terrain == "lush":      mineral = "iron"
         else:                                               mineral = "coal"
 
-        if color == "brown" or color == "red":              scrap = "metal fragments"
+        if color == "brown" or color == "red":              scrap = "metal bar"
         elif color == "green" or color == "purple":         scrap = "rusty cog"
-        else:                                               scrap = "metal bar"
+        else:                                               scrap = "metal fragments"
 
         if flora == "overgrown" or flora == "poisonous":    plant = "plant fibre"
-        if flora == "sparse" or flora == "enourmous":       plant = "vines"
+        elif flora == "sparse" or flora == "enourmous":     plant = "vines"
         else:                                               plant = "resin"
 
         print(f"""

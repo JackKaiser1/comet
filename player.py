@@ -11,11 +11,11 @@ class Player:
         self.fuel_station = FuelStation()
         self.fuel_recipe = ["resin", "coal"]
         self.repair_recipe = ["metal fragments", "resin"]
-        self.gather_increase = False
+        # self.gather_increase = False
         self.gather_upgrade = 0
 
         self.money_increase = False
-        self.money_upgrade = 0
+        self.money_upgrade = 1
 
     def use_repair_kit(self):
         for dict in self.__inventory:
@@ -50,13 +50,9 @@ class Player:
                 print(f"""
     {gather} {material} added to inventory""")
                 return True
-            # if material in dict == False:
-            #     self.__inventory.append({material: gather})
-            #     print(f"{gather} {material} added to inventory")
-            #     return 
             
     def use_stamina(self, gather):
-        stamina_use = gather * 2
+        stamina_use = (gather * 2) - self.gather_upgrade
         self.stamina -= stamina_use
         if self.stamina < 0:
             self.stamina = 0
@@ -77,10 +73,10 @@ class Player:
             mineral, scrap, plant = planet
             choice = str(input())
 
-            if self.gather_increase == True:
-                gather_roll = self.roll.generate_num(10) + self.gather_upgrade
-            else:
-                gather_roll = self.roll.generate_num(10)
+            # if self.gather_increase == True:
+            gather_roll = self.roll.generate_num(10) + self.gather_upgrade
+            # else:
+            #     gather_roll = self.roll.generate_num(10)
 
             if gather_roll > 0:
 
@@ -159,8 +155,8 @@ class Player:
                     if self.check_inventory("Ship Repair Kit", 1) == True:
                         return
                     self.__inventory.append({"Ship Repair Kit": 1})
-                else:
-                    pass
+                # else:
+                #     pass
                     
 
                 

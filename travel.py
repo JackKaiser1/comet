@@ -4,7 +4,6 @@ from roll import Roll
 from player import Player
 from ship import Ship
 from fuel_station import FuelStation
-from character import Character
 from interaction_a import Interaction_a
 
 class Travel:
@@ -78,8 +77,8 @@ class Travel:
                 break
             elif choice == "w" and self.player.money >= 30:
                 self.player.money -= 30
-                self.player.gather_increase = True
-                self.player.gather_upgrade += 1
+                # self.player.gather_increase = True
+                self.player.gather_upgrade += 5
                 print("Increased gather rate!")
                 break
             elif choice == "e" and self.player.money >= 50:
